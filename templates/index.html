@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Car Mileage Predictor</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        text-align: center;
+        width: 350px;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        outline: none;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        transform: scale(1.05);
+        box-shadow: 0 0 10px #00c6ff;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        background: #00c6ff;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0072ff;
+        transform: scale(1.1);
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #00ffcc;
+        animation: pop 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🚗 Car Milage Predictor</h1>
+
+    <form method="POST">
+        <input type="number" name="hp" placeholder="Horsepower" required>
+        <input type="number" name="wt" placeholder="Weight" required>
+        <input type="number" name="disp" placeholder="Displacement" required>
+
+        <button type="submit">Predict MPG</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            Mileage: {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
